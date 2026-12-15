@@ -578,8 +578,8 @@ section:nth-of-type(odd) {
 /* SKILLS */
 .skills-grid {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 1.25rem;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 1rem;
 }
 .skill-col {
   background: var(--bg2);
@@ -605,19 +605,22 @@ section:nth-of-type(odd) {
   color: var(--text-muted);
   padding: 5px 0;
   display: flex;
-  align-items: center;
+  align-items: baseline;
   gap: 10px;
+  line-height: 1.4;
   opacity: 0;
   transform: translateX(-10px);
   transition: opacity 0.5s var(--ease), transform 0.5s var(--ease), color 0.2s;
 }
 .skill-col.visible .skill-item { opacity: 1; transform: none; }
 .skill-item:hover { color: var(--text); }
+.skill-note { display: block; font-size: 0.8rem; color: var(--text-dim); }
 .skill-dot {
   width: 5px; height: 5px;
   border-radius: 50%;
   background: var(--green);
   flex-shrink: 0;
+  margin-bottom: 0.2em;
 }
 
 /* CONTACT */
@@ -711,6 +714,9 @@ footer {
 .visible:hover { transition-delay: 0s; }
 
 /* RESPONSIVE */
+@media (max-width: 1200px) {
+  .skills-grid { grid-template-columns: repeat(3, minmax(0,1fr)); }
+}
 @media (max-width: 900px) {
   .hero { grid-template-columns: minmax(0,1fr); gap: 2.5rem; padding-top: 100px; text-align: left; }
   .hero-photo-wrap { order: -1; justify-content: flex-start; }
@@ -720,7 +726,7 @@ footer {
   .project-row { grid-template-columns: 1fr; gap: 1.25rem; padding: 1.5rem; }
   .project-num { display: none; }
   .project-img-wrap { order: -1; height: 200px; }
-  .skills-grid { grid-template-columns: 1fr 1fr; }
+  .skills-grid { grid-template-columns: repeat(2, minmax(0,1fr)); }
 }
 @media (max-width: 760px) {
   .menu-toggle { display: flex; }
@@ -915,11 +921,6 @@ footer {
       <div class="timeline-sub">Studied Statistics, Probability and Project Management at Shanghai Second Polytechnic University. Began learning Mandarin (HSK2).</div>
     </div>
 
-    <div class="timeline-item reveal-left">
-      <div class="timeline-date">May 2024</div>
-      <div class="timeline-title">Age Estimation ML Project</div>
-      <div class="timeline-sub">Built a CNN for real-time facial age estimation using OpenCV and TensorFlow. Detected faces with bounding boxes and predicted age ranges from a live camera feed.</div>
-    </div>
 
     <div class="timeline-item reveal-left">
       <div class="timeline-date">2023 – Ongoing</div>
@@ -1039,7 +1040,6 @@ footer {
       <div class="skill-item"><div class="skill-dot"></div>MATLAB</div>
       <div class="skill-item"><div class="skill-dot"></div>C / C++</div>
       <div class="skill-item"><div class="skill-dot"></div>Git</div>
-      <div class="skill-item"><div class="skill-dot"></div>LabVIEW</div>
       <div class="skill-item"><div class="skill-dot"></div>PLC Programming</div>
     </div>
     <div class="skill-col reveal reveal-delay-2">
@@ -1060,11 +1060,21 @@ footer {
       <div class="skill-item"><div class="skill-dot"></div>HuggingFace / Ollama</div>
     </div>
     <div class="skill-col reveal reveal-delay-4">
-      <div class="skill-col-title">Tools & Simulation</div>
+      <div class="skill-col-title">Tools & Software</div>
+      <div class="skill-item"><div class="skill-dot"></div>Citect SCADA</div>
+      <div class="skill-item"><div class="skill-dot"></div><span>EcoStruxure Control Expert<span class="skill-note">Schneider PLC</span></span></div>
+      <div class="skill-item"><div class="skill-dot"></div>LabVIEW</div>
       <div class="skill-item"><div class="skill-dot"></div>Simulink</div>
       <div class="skill-item"><div class="skill-dot"></div>ANSYS</div>
       <div class="skill-item"><div class="skill-dot"></div>NX Siemens</div>
       <div class="skill-item"><div class="skill-dot"></div>Linux</div>
+    </div>
+    <div class="skill-col reveal reveal-delay-4">
+      <div class="skill-col-title">Networking & Security</div>
+      <div class="skill-item"><div class="skill-dot"></div>Firewall Configuration</div>
+      <div class="skill-item"><div class="skill-dot"></div>Access Control Lists (ACLs)</div>
+      <div class="skill-item"><div class="skill-dot"></div>Network Objects &amp; Object Groups</div>
+      <div class="skill-item"><div class="skill-dot"></div>Industrial / OT Networks</div>
     </div>
   </div>
 </section>
